@@ -4,7 +4,7 @@ Yet another (serverless) time tracking web application.
 
 ![Timesheet Application](./docs/screenshot.png)
 
-Explore the [online version of the Timesheet App](https://timesheet.lv/).
+Explore the [online version](https://timesheet.lv/).
 
 ## Motivation
 
