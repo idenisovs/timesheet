@@ -1,6 +1,7 @@
 import {
   Component,
   ElementRef,
+  Injector,
   inject, OnDestroy, OnInit,
   signal,
   ViewChild,
@@ -12,7 +13,6 @@ import { Subscription } from 'rxjs';
 import { Week } from '@entities';
 import { Actions } from '@services/Actions';
 import { ActionsService } from '@services/actions.service';
-import { ExportWorkflowService } from '@workflows/export/export-workflow.service';
 import { WeekComponent } from './week/week.component';
 import { BottomLoadIndicatorComponent } from './bottom-load-indicator/bottom-load-indicator.component';
 import { WeekHeaderMobileComponent } from './week/week-header-mobile/week-header-mobile.component';
@@ -29,7 +29,7 @@ import { WeekHeaderMobileComponent } from './week/week-header-mobile/week-header
 export class DailyActivitiesViewComponent implements OnInit, OnDestroy {
 	private router = inject(Router);
 	private actionsService = inject(ActionsService);
-	private exportWorkflow = inject(ExportWorkflowService);
+	private injector = inject(Injector);
 
 	private actionSubs!: Subscription;
 
@@ -51,9 +51,13 @@ export class DailyActivitiesViewComponent implements OnInit, OnDestroy {
 
 	private async handlePageActions(action: Actions) {
 		switch (action) {
-			case Actions.Export:
-				await this.exportWorkflow.run();
+			case Actions.Export: {
+				const { ExportWorkflowService } = await import('@workflows/export/export-workflow.service');
+				const exportWorkflow = this.injector.get(ExportWorkflowService);
+				await exportWorkflow.run();
 				break;
+			}
+
 			case Actions.Import:
 				await this.router.navigate(['import']);
 				break;

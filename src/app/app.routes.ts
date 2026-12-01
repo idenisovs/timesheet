@@ -12,7 +12,6 @@ import {
 } from '@views/projects-view/projects-view-actions/projects-view-actions.component';
 import { ProjectViewComponent } from '@views/project-view/project-view.component';
 import { projectResolver } from '@resolvers/index';
-import { ImportViewComponent } from '@views/import-view/import-view.component';
 import { SettingsViewComponent } from '@views/settings-view/settings-view.component';
 import { SyncViewComponent } from '@views/sync-view/sync-view.component';
 import { syncRouteGuard } from '@views/sync-view/sync-route.guard';
@@ -74,7 +73,8 @@ export const routes: Routes = [
 	},
 	{
 		path: 'import',
-		component: ImportViewComponent
+		loadComponent: () => import('@views/import-view/import-view.component')
+			.then(module => module.ImportViewComponent)
 	},
 	{
 		path: 'sync',
