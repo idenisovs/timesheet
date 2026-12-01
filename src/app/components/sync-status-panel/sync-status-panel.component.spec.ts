@@ -21,7 +21,7 @@ describe('SyncStatusPanelComponent', () => {
 
 		isSyncing.set(true);
 		await fixture.whenStable();
-		expect(panel.querySelector('.badge.text-bg-info')?.textContent).toBe('Syncing…');
+		expect(panel.querySelector('.badge.text-bg-primary')?.textContent).toBe('Syncing…');
 
 		const timestamp = new Date(2026, 10, 22, 15, 30);
 		lastSyncedAt.set(timestamp);
@@ -32,7 +32,7 @@ describe('SyncStatusPanelComponent', () => {
 
 		isSyncing.set(false);
 		await fixture.whenStable();
-		expect(panel.querySelector('.badge.text-bg-info')).toBeNull();
+		expect(panel.querySelector('.badge.text-bg-primary')).toBeNull();
 		expect(panel.querySelector('.badge.text-bg-success')?.textContent).toBe('Synced at 22 Nov 2026, 15:30');
 	});
 });

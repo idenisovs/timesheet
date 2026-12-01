@@ -12,7 +12,7 @@ describe('Activity issue keys', () => {
 
 	it('does not recognize an activity without a colon as an issue', () => {
 		const activity = new Activity();
-		activity.name = 'Cat-66 is catching mouses';
+		activity.name = 'CAT-66 is catching mouses';
 
 		expect(activity.hasIssueKey()).toBe(false);
 		expect(activity.getIssueKey()).toBeNull();

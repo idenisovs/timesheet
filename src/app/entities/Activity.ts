@@ -38,7 +38,7 @@ export class Activity {
 	}
 
 	hasIssueKey(): boolean {
-		return !!this.name.match(Issue.KEY_PATTERN);
+		return this.getIssueKey() !== null;
 	}
 
 	getIssueKey(): string | null {
@@ -49,6 +49,11 @@ export class Activity {
 		}
 
 		const [issueKey] = match;
+		const separator = this.name[issueKey.length];
+
+		if (separator !== ':') {
+			return null;
+		}
 
 		return issueKey;
 	}
