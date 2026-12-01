@@ -2,6 +2,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 import { DateTime } from 'luxon';
 
+import { environment } from '../../../environments/environment';
 import { version, build } from '../../../environments/version';
 
 @Component({
@@ -12,7 +13,7 @@ import { version, build } from '../../../environments/version';
 	styleUrl: './app-version.component.scss',
 })
 export class AppVersionComponent {
-	version = version;
+	version = environment.production ? version : 'Dev';
 	buildAgo = DateTime.fromISO(build).toRelative();
 	changelogUrl = 'https://github.com/idenisovs/timesheet/blob/master/docs/changelog.md';
 }
