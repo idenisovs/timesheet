@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 
-import { SyncService } from '../../../sync/sync.service';
+import { SyncService } from '@sync/sync.service';
 
 @Component({
 	imports: [DatePipe],

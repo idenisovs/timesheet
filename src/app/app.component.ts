@@ -8,7 +8,7 @@ import { ActionsService } from '@services/actions.service';
 import { Actions } from '@services/Actions';
 import { AppHeaderComponent } from '@components/app-header/app-header.component';
 import { ToastContainerComponent } from '@components/toast-container/toast-container.component';
-import { SyncService } from './sync/sync.service';
+import { SyncService } from '@sync/sync.service';
 import { SettingsService } from '@services/settings.service';
 import {
 	SyncStatusPanelComponent

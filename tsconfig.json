@@ -12,6 +12,7 @@
       "@resolvers/*": ["./src/app/resolvers/*"],
       "@services/*": ["./src/app/services/*"],
       "@store/*": ["./src/app/store/*"],
+      "@sync/*": ["./src/app/sync/*"],
       "@utils/*": ["./src/app/utils/*"],
       "@views/*": ["./src/app/views/*"],
       "@workflows/*": ["./src/app/workflows/*"]

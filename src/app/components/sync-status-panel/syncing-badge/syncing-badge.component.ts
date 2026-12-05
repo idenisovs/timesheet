@@ -1,7 +1,7 @@
 import { Component, effect, inject, signal, untracked } from '@angular/core';
 import ms from 'ms';
 
-import { SyncService } from '../../../sync/sync.service';
+import { SyncService } from '@sync/sync.service';
 
 @Component({
 	selector: 'app-syncing-badge',
@@ -9,7 +9,7 @@ import { SyncService } from '../../../sync/sync.service';
 	templateUrl: './syncing-badge.component.html',
 })
 export class SyncingBadgeComponent {
-	private static readonly OFF_DELAY = ms('1.5ms');
+	private static readonly OFF_DELAY = ms('1.5s');
 
 	private readonly syncService = inject(SyncService);
 

@@ -4,7 +4,6 @@ This file contains a list of _technical_ tasks and considerations.
 
 For a more abstract and high-level perspective, please refer to the [Roadmap](./roadmap.md) file.
 
-- Keep the **Syncing…** badge visible for at least 1 second after sync starts, even if sync finishes sooner.
 - Move the **Reset sync** section to **Sync Settings**.
 - Check what happens if the sync service suddenly fails.
 - Add explanatory text to the **Sync Settings** page with links to the GitHub repositories for the Node.js and Python sync service implementations.

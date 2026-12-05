@@ -2,7 +2,7 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { SyncService } from '../../sync/sync.service';
+import { SyncService } from '@sync/sync.service';
 import { SyncStatusPanelComponent } from './sync-status-panel.component';
 
 describe('SyncStatusPanelComponent', () => {
