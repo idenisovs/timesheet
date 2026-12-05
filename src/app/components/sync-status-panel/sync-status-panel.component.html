@@ -1,9 +1,4 @@
 <div class="d-flex justify-content-end gap-2">
-	@if (isSyncing()) {
-		<span class="badge text-bg-primary">Syncing…</span>
-	}
-
-	@if (lastSyncedAt()) {
-		<span class="badge text-bg-success">Synced at {{ lastSyncedAt() | date:'d MMM y, HH:mm' }}</span>
-	}
+	<app-syncing-badge />
+	<app-last-synced-at-badge />
 </div>

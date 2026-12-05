@@ -1,0 +1,3 @@
+@if (lastSyncedAt(); as timestamp) {
+	<span class="badge text-bg-success">Synced at {{ timestamp | date:'d MMM y, HH:mm' }}</span>
+}
