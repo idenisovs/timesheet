@@ -28,6 +28,7 @@ Repository services query the store and map raw records to domain entities. Work
 - Getters and setters are OK
 - Getters and Setters must follow the PascalCase
 - Do not write long one-liners and nested function calls
+- Split long lines of code across multiple lines at logical boundaries, such as between function arguments
 - Don't skip the braces in early return if statements
 
 ### Key Conventions
